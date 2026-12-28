@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs'
 
 // Do not copy arbitrary files from the developer's public folder into a build.
 const files = {
+  'source.zip': '.generated/source.zip',
+  'converter/convert.js': '.generated/convert.js',
+  'converter/vtracer.wasm': '.generated/vtracer.wasm',
+  'converter/LICENSE.txt': 'CONVERTER-LICENSE',
+  'converter/NOTICES.txt': 'CONVERTER-NOTICES.txt',
   'LICENSE.txt': 'LICENSE',
   'THIRD-PARTY-NOTICES.txt': 'THIRD-PARTY-NOTICES.txt',
   ...Object.fromEntries(
@@ -26,7 +31,12 @@ export default defineConfig({
           if (!Object.hasOwn(files, name)) return next()
           res.setHeader(
             'Content-Type',
-            name.endsWith('.png') ? 'image/png' : 'text/plain; charset=utf-8',
+            {
+              png: 'image/png',
+              js: 'text/javascript',
+              wasm: 'application/wasm',
+              zip: 'application/zip',
+            }[name.split('.').pop()] || 'text/plain; charset=utf-8',
           )
           res.end(readFileSync(files[name]))
         })
