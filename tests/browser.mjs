@@ -32,6 +32,23 @@ for (const engine of process.argv.slice(2).length
     }
     await p.goto(base)
     await ready()
+    const legal = p.getByRole('navigation', { name: 'Software licence and source' })
+    await legal.waitFor()
+    const download = p.waitForEvent('download')
+    await legal.getByRole('link', { name: 'Download source' }).click()
+    const source = unzipSync(readFileSync(await (await download).path()))
+    for (const name of JSON.parse(readFileSync('sources.json')).files) {
+      assert.ok(readFileSync(name).equals(source['Vector-Studio/' + name]), 'Missing or stale ' + name)
+    }
+    for (const [file, original] of [
+      ['LICENSE.txt', 'LICENSE'],
+      ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.txt'],
+      ['converter/NOTICES.txt', 'CONVERTER-NOTICES.txt'],
+    ]) {
+      const url = await legal.locator('a[href="./' + file + '"]').getAttribute('href')
+      const res = await p.request.get(new URL(url, base).href)
+      assert.ok((await res.body()).equals(readFileSync(original)))
+    }
     console.log(engine, await p.locator('footer').innerText())
     await click('Preset guide')
     const guide = p.getByRole('dialog')

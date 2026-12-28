@@ -38,7 +38,7 @@ For browser testing, install Chrome and run `npx playwright install firefox webk
 
 ## Privacy and artwork
 
-The repository contains source code for the demo and test drawings in [tests/fixtures.mjs](tests/fixtures.mjs). No artwork files are required in Git. The build includes only the three generated sample images, licence files and application assets. The browser remembers interface preferences and custom tracing settings, including any sampled background colour. Imported images are held in memory and exports go to your chosen download location.
+The repository contains source code for the demo and test drawings in [tests/fixtures.mjs](tests/fixtures.mjs). No artwork files are required in Git. The only sample images in the build are the three generated demos. The software source download is assembled from an explicit file list. The browser remembers interface preferences and custom tracing settings, including any sampled background colour. Imported images are held in memory and exports go to your chosen download location.
 
 Keep private artwork outside this directory. The Git ignore rules allow only expected source and documentation types. Check staged changes before committing, including text and metadata. When reporting an issue, share only examples you have permission to publish.
 
@@ -46,7 +46,7 @@ Keep private artwork outside this directory. The Git ignore rules allow only exp
 
 Copyright © 2026 Vector Studio contributors.
 
-Vector Studio is free software under the [GNU General Public License, version 2 only](LICENSE) (SPDX `GPL-2.0-only`). You may use, modify and redistribute it under those terms. It comes without warranty. This licence covers the original project code, including the sample generator. You retain your rights to your own artwork. Tracing an image grants no additional rights to its contents.
+Vector Studio is free software under the [GNU General Public License, version 2 only](LICENSE) (SPDX `GPL-2.0-only`). You may use, modify and redistribute it under those terms. It comes without warranty. This licence covers the application and sample generator. The independent image converter and its loader generator are distributed under [their own MIT licence](CONVERTER-LICENSE), with [separate notices](CONVERTER-NOTICES.txt). You retain your rights to your own artwork. Tracing an image grants no additional rights to its contents.
 
 Third-party software retains its own terms. See [Third-party notices](THIRD-PARTY-NOTICES.txt) for the runtime dependency tree and licence texts.
 
@@ -54,4 +54,4 @@ Third-party software retains its own terms. See [Third-party notices](THIRD-PART
 - [esm-potrace-wasm 0.5.1](https://github.com/tomayac/esm-potrace-wasm/tree/6e09291c5808435830a8d1c519057fd6bfcc2050) provides GPLv2 tracing for monochrome curves and flat-colour masks. This link uses the npm package's recorded source revision. Its upstream package manifest still reads 0.5.0.
 - React, Lucide, SVGO and fflate provide the interface, icons, optimisation and ZIP export.
 
-This is a source distribution. Compiled dependencies are installed separately by npm. If you distribute a compiled build, including JavaScript and WebAssembly served to browsers, retain the licences and provide the complete corresponding source for the covered work under GPLv2 section 3. Include the matching application and dependency sources, modifications and build scripts. Verify the source matches the binaries you distribute. The notices and upstream links alone do not provide that source.
+The compiled site includes a **Download source** link, licence text, warranty disclaimer and third-party notices. See [Source and redistribution](SOURCE.md) for the contents, dependency revisions, rebuild commands and requirements for modified releases. Keep the matching source download with every distributed build.

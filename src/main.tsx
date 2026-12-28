@@ -718,6 +718,23 @@ function App() {
           </footer>
         </div>
       </div>
+      <nav className="release-info" aria-label="Software licence and source">
+        <span>
+          © 2026 Vector Studio contributors · No warranty · Redistribution permitted under GPLv2
+        </span>
+        <a download href="./source.zip">
+          Download source
+        </a>
+        <a href="./LICENSE.txt" target="_blank" rel="noopener">
+          GPLv2 licence
+        </a>
+        <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">
+          Third-party notices
+        </a>
+        <a href="./converter/NOTICES.txt" target="_blank" rel="noopener">
+          Converter notices
+        </a>
+      </nav>
       {drag && (
         <div className="drop" onDragLeave={() => G(false)}>
           Drop images to import

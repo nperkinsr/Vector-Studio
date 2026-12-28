@@ -919,3 +919,32 @@ dialog.preset-guide {
   line-height: 1.45;
   color: #51535e;
 }
+.release-info {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: #585b67;
+}
+.release-info a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.release-info a:hover {
+  color: var(--accent);
+}
+@media (max-width: 780px) {
+  .release-info {
+    font-size: 10px;
+    gap: 4px 10px;
+  }
+  .release-info span {
+    width: 100%;
+    text-align: center;
+  }
+}

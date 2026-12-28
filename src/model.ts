@@ -55,7 +55,7 @@ export function options(s: Settings) {
     pathPrecision: s.precision > 98 ? 4 : s.precision > 90 ? 3 : 2,
     ...(s.precision < 90 ? { simplify: (100 - s.precision) / 36 } : {}),
     ...(!s.auto && { maxColors: s.colors }),
-  } as import('@visioncortex/vtracer').Options
+  } as const
 }
 export function filename(base: string, used = new Set<string>()) {
   let name =

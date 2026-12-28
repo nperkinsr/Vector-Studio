@@ -62,7 +62,7 @@ export const trace: Engine = async (image, s, stage) => {
         for (const [, p] of svg.matchAll(/<path d="([^"]+)"/g))
           paths += `<path fill="#000000"${opacity} transform="translate(0,${h}) scale(0.1,-0.1)" d="${p}"/>`
       } else {
-        const { convert } = await import('./binding.js')
+        const { convert } = await import('./convert')
         const svg = matchSolids(data, await convert(data, w, h, options(s)))
         paths += svg
           .slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.indexOf('</svg>'))
